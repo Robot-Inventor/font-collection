@@ -11,21 +11,12 @@ jobs:
         permissions:
             contents: read
 
-        strategy:
-            matrix:
-                node-version: [latest]
-
         steps:
             - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
 
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
-              with:
-                  node-version: ${{ matrix.node-version }}
-
-            - run: npm ci
-
-            - run: npm run generate
+            - run: bun install --frozen-lockfile
+            - run: bun run generate
 
             - uses: peter-evans/create-pull-request@v8
               with:

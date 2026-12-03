@@ -2,26 +2,27 @@
   "name": "font-collection",
   "version": "1.0.0",
   "description": "お気に入りのフォントたち。",
-  "main": "script/generate.ts",
-  "type": "module",
-  "scripts": {
-    "generate": "node ./script/generate.ts",
-    "format": "npx prettier --write ./script/**",
-    "format:check": "npx prettier --check ./script/**"
+  "homepage": "https://github.com/Robot-Inventor/font-collection#readme",
+  "bugs": {
+    "url": "https://github.com/Robot-Inventor/font-collection/issues"
   },
+  "license": "MIT",
+  "author": "Robot-Inventor",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Robot-Inventor/font-collection.git"
   },
-  "author": "Robot-Inventor",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/Robot-Inventor/font-collection/issues"
+  "type": "module",
+  "main": "script/generate.ts",
+  "scripts": {
+    "generate": "bun ./script/generate.ts",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check ."
   },
-  "homepage": "https://github.com/Robot-Inventor/font-collection#readme",
   "devDependencies": {
     "@robot-inventor/tsconfig-base": "^7.0.0",
     "@types/node": "^26.6.5",
+    "oxfmt": "^0.81.0",
     "prettier": "^3.3.3",
     "typescript": "^7.0.0"
   }
