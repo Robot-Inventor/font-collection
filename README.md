@@ -101,5 +101,5 @@
 `README.md`は、`script/generate.ts`から生成されます。これを実行するには、次のコマンドを入力します。
 
 ```sh
-npm run generate
+bun run generate
 ```
