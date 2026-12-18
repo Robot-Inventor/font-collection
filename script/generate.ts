@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 
 interface FontInfo {
     name: string;
@@ -11,14 +11,14 @@ interface FontInfo {
 }
 
 const LANGUAGE_TABLE = {
-    ja: "日本語",
-    en: "英語"
+    en: "英語",
+    ja: "日本語"
 } as const;
 
 const USE_TABLE = {
-    document: "文書",
+    coding: "コーディング",
     design: "デザイン",
-    coding: "コーディング"
+    document: "文書"
 } as const;
 
 const LICENSE_TABLE = {
@@ -30,104 +30,105 @@ const LICENSE_TABLE = {
 
 const fontCollection = [
     {
+        license: "OFL1.1",
+        mainUse: ["document", "design"],
         name: "Noto Sans JP",
+        supportVariableFont: true,
+        supportedLanguages: ["ja"],
         type: "sans-serif",
-        supportedLanguages: ["ja"],
-        mainUse: ["document", "design"],
-        supportVariableFont: true,
-        license: "OFL1.1",
         website: "https://fonts.google.com/noto/specimen/Noto+Sans+JP"
     },
     {
+        license: "OFL1.1",
+        mainUse: ["document", "design"],
         name: "Noto Serif JP",
-        type: "serif",
-        supportedLanguages: ["ja"],
-        mainUse: ["document", "design"],
         supportVariableFont: true,
-        license: "OFL1.1",
+        supportedLanguages: ["ja"],
+        type: "serif",
         website: "https://fonts.google.com/noto/specimen/Noto+Sans+JP"
     },
     {
-        name: "Monaspace",
-        type: "monospace",
-        supportedLanguages: ["en"],
-        mainUse: ["coding"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["coding"],
+        name: "Monaspace",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "monospace",
         website: "https://monaspace.githubnext.com/"
     },
     {
-        name: "Moralerspace",
-        type: "monospace",
-        supportedLanguages: ["ja"],
-        mainUse: ["coding"],
-        supportVariableFont: false,
         license: "OFL1.1",
+        mainUse: ["coding"],
+        name: "Moralerspace",
+        supportVariableFont: false,
+        supportedLanguages: ["ja"],
+        type: "monospace",
         website: "https://github.com/yuru7/moralerspace"
     },
     {
-        name: "JetBrains Mono",
-        type: "monospace",
-        supportedLanguages: ["en"],
-        mainUse: ["coding", "design"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["coding", "design"],
+        name: "JetBrains Mono",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "monospace",
         website: "https://www.jetbrains.com/ja-jp/lp/mono/"
     },
     {
-        name: "League Spartan",
-        type: "sans-serif",
-        supportedLanguages: ["en"],
-        mainUse: ["design"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["design"],
+        name: "League Spartan",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "sans-serif",
         website: "https://www.theleagueofmoveabletype.com/league-spartan"
     },
     {
-        name: "League Mono",
-        type: "monospace",
-        supportedLanguages: ["en"],
-        mainUse: ["coding", "design"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["coding", "design"],
+        name: "League Mono",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "monospace",
         website: "https://www.theleagueofmoveabletype.com/league-mono"
     },
     {
-        name: "Mona Sans",
-        type: "sans-serif",
-        supportedLanguages: ["en"],
-        mainUse: ["design"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["design"],
+        name: "Mona Sans",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "sans-serif",
         website: "https://github.com/mona-sans"
     },
     {
-        name: "カッティングエッジ",
-        type: "sans-serif",
-        supportedLanguages: ["ja"],
-        mainUse: ["design"],
-        supportVariableFont: false,
         license: {
             name: "Proprietary",
             url: "https://flopdesign.booth.pm/items/7152721"
         },
+        mainUse: ["design"],
+        name: "カッティングエッジ",
+        supportVariableFont: false,
+        supportedLanguages: ["ja"],
+        type: "sans-serif",
         website: "https://flopdesign.booth.pm/items/7152721"
     },
     {
-        name: "Google Sans",
-        type: "sans-serif",
-        supportedLanguages: ["en"],
-        mainUse: ["document", "design"],
-        supportVariableFont: true,
         license: "OFL1.1",
+        mainUse: ["document", "design"],
+        name: "Google Sans",
+        supportVariableFont: true,
+        supportedLanguages: ["en"],
+        type: "sans-serif",
         website: "https://fonts.google.com/specimen/Google+Sans"
     }
 ] as const satisfies FontInfo[];
 
 const fontCollectionText = fontCollection
+    // oxlint-disable-next-line id-length
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((font) => {
-        return `
+    .map((font) =>
+        `
 ### ${font.name}
 
 - 🖋️種類：\`${font.type}\`
@@ -142,11 +143,10 @@ const fontCollectionText = fontCollection
 - ⚙️可変フォント：${font.supportVariableFont ? "対応" : "非対応"}
 - 📜ライセンス：[${typeof font.license === "string" ? LICENSE_TABLE[font.license].name : font.license.name}](${typeof font.license === "string" ? LICENSE_TABLE[font.license].url : font.license.url})
 - 🌐公式サイト：[リンク](${font.website})
-    `.trim();
-    });
+    `.trim()
+    );
 
-const result =
-    `
+const result = `${`
 <!-- This file is generated by script/generate.ts. Do not edit this file directly. -->
 
 # ✨Font Collection
@@ -164,6 +164,6 @@ ${fontCollectionText.join("\n\n")}
 \`\`\`sh
 bun run generate
 \`\`\`
-`.trim() + "\n";
+`.trim()}\n`;
 
 fs.writeFileSync("README.md", result);
